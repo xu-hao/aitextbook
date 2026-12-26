@@ -1,0 +1,14 @@
+{
+  "name": "paideia",
+  "description": "Educational technical reports for mechanisms, algorithms, and models: objective and tradeoffs, precise terms taught inline, worked scenarios, honest limits, and numbers verified against the code.",
+  "owner": {
+    "name": "paideia contributors"
+  },
+  "plugins": [
+    {
+      "name": "paideia",
+      "source": "./",
+      "description": "Educational technical reports for mechanisms, algorithms, and models: objective and tradeoffs, precise terms taught inline, worked scenarios, honest limits, and numbers verified against the code."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "paideia",
+  "version": "0.1.0",
+  "description": "Educational technical reports for mechanisms, algorithms, and models: objective and tradeoffs, precise terms taught inline, worked scenarios, honest limits, and numbers verified against the code.",
+  "author": {
+    "name": "paideia contributors"
+  },
+  "repository": "https://github.com/xu-hao/paideia",
+  "displayName": "paideia"
+}
