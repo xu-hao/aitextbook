@@ -1,9 +1,9 @@
 # Contributing
 
-Keep contributions self-contained to `xu-hao/paideia`. The repository is a plugin only:
+Keep contributions self-contained to `xu-hao/aitextbook`. The repository is a plugin only:
 one shared skill (`skills/`), a standing rule (`AGENTS.snippet.md`), and native manifests.
 Read the
-[contributor instructions](https://github.com/xu-hao/paideia/blob/main/AGENTS.md) before
+[contributor instructions](https://github.com/xu-hao/aitextbook/blob/main/AGENTS.md) before
 changing tracked content.
 
 ## Track and isolate work
@@ -13,10 +13,10 @@ Replace `N` with the issue number:
 
 ```sh
 git fetch origin
-git worktree add /var/tmp/paideia-N -b issue-N-short-description origin/main
-python3 -m venv /var/tmp/paideia-N-venv
-. /var/tmp/paideia-N-venv/bin/activate
-cd /var/tmp/paideia-N
+git worktree add /var/tmp/aitextbook-N -b issue-N-short-description origin/main
+python3 -m venv /var/tmp/aitextbook-N-venv
+. /var/tmp/aitextbook-N-venv/bin/activate
+cd /var/tmp/aitextbook-N
 python -m pip install -r requirements-check.txt
 ```
 
@@ -26,7 +26,7 @@ python -m pip install -r requirements-check.txt
 claims from `agcoord.toml`:
 
 ```sh
-agc run --label "paideia full check" -- bash scripts/check
+agc run --label "aitextbook full check" -- bash scripts/check
 ```
 
 Otherwise run `bash scripts/check`. It runs three stages:
@@ -51,5 +51,5 @@ recompute the tables, and check the figures quoted in prose and in `SKILL.md` as
 ## Land
 
 Open a pull request containing `Closes #N`. Land it with
-`agc land PR_NUMBER --label "paideia #N land"` after the gate and any required
+`agc land PR_NUMBER --label "aitextbook #N land"` after the gate and any required
 independent review pass.

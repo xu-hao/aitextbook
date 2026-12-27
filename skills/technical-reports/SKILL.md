@@ -1,6 +1,6 @@
 ---
 name: technical-reports
-description: "Use when creating or updating a repository's core mechanism, algorithm, estimator, scheduler, protocol, or mathematical or statistical model, or when asked to explain how one works. Write or revise an educational technical report under docs/ with the objective function and tradeoffs, precise terms taught inline with numbers, a step-by-step derivation, worked scenarios including when it must not trigger, honest model limits, and numbers verified against the code."
+description: "Use when creating or updating a repository's core mechanism, algorithm, estimator, scheduler, protocol, engineering design, or mathematical or statistical model, or when asked to explain how one works. Write or revise a first-principles educational technical report under docs/ with the objective function and tradeoffs, precise terms taught inline with verified numeric examples, a step-by-step derivation, worked scenarios including when it must not trigger, honest model limits, and numbers verified against the code."
 ---
 
 # Educational technical reports

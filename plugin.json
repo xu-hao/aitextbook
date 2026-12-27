@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "paideia",
+  "name": "aitextbook",
   "version": "0.1.0",
-  "description": "Educational technical reports for mechanisms, algorithms, and models: objective and tradeoffs, precise terms taught inline, worked scenarios, honest limits, and numbers verified against the code.",
+  "description": "Standing-rule plugin that helps humans understand what AI builds: first-principles educational technical reports on math, algorithms, and engineering design with precise terms taught inline and verified examples.",
   "author": {
-    "name": "paideia contributors"
+    "name": "aitextbook contributors"
   },
-  "repository": "https://github.com/xu-hao/paideia"
+  "repository": "https://github.com/xu-hao/aitextbook"
 }
