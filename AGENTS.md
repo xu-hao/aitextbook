@@ -1,10 +1,10 @@
-# Contributing to xu-hao/paideia
+# Contributing to xu-hao/aitextbook
 
 - This repository is a plugin only: one shared three-host skill (`skills/technical-reports`),
   the standing rule `AGENTS.snippet.md`, and native manifests. It has no Python package, CLI,
   or hooks. Preserve shared `skills/` discovery across Codex, Claude Code, and Antigravity
   without duplicate host-specific skill copies.
-- Keep all skill files, docs, examples, issues, and PRs self-contained to `xu-hao/paideia`
+- Keep all skill files, docs, examples, issues, and PRs self-contained to `xu-hao/aitextbook`
   unless explicitly documenting optional companion tools. Verify observable packaging and
   failure behavior in `tests/test_plugin_package.py` and `scripts/check-plugins.py`, not
   prose phrase matches.

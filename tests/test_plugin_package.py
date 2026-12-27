@@ -18,7 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {"technical-reports"}
 MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", ".antigravity-plugin/plugin.json")
-REPOSITORY = "https://github.com/xu-hao/paideia"
+REPOSITORY = "https://github.com/xu-hao/aitextbook"
 CHECK_DEPENDENCIES = {"pytest", "pyyaml", "markdown-it-py", "sphinx", "myst-parser", "furo"}
 SKILL_DOCS = sorted((ROOT / "skills").rglob("*.md"))
 DOCS = [ROOT / name for name in ("README.md", "CHANGELOG.md")] + sorted((ROOT / "docs").glob("*.md"))
@@ -44,10 +44,10 @@ def json_keys(node):
 @pytest.mark.parametrize("manifest", MANIFESTS)
 def test_manifest_contract(manifest):
     data = load_json(ROOT / manifest)
-    assert data["name"] == "paideia"
+    assert data["name"] == "aitextbook"
     assert re.fullmatch(r"\d+\.\d+\.\d+", data["version"])
     assert isinstance(data["description"], str) and data["description"].strip()
-    assert data["author"] == {"name": "paideia contributors"}
+    assert data["author"] == {"name": "aitextbook contributors"}
     assert data["repository"] == REPOSITORY
     # All hosts use their default skills/ discovery, with no divergent override.
     allowed = {"name", "version", "description", "author", "repository"}
@@ -56,7 +56,7 @@ def test_manifest_contract(manifest):
         allowed.add("$schema")
     elif manifest.startswith(".antigravity-plugin/"):
         assert data["$schema"] == "https://antigravity.google/schemas/v1/plugin.json"
-        assert data["displayName"] == "paideia"
+        assert data["displayName"] == "aitextbook"
         allowed.update(("$schema", "displayName"))
     assert set(data) == allowed
 
@@ -69,8 +69,11 @@ def test_manifests_declare_one_release_version_with_a_changelog_section():
 
 
 def test_sphinx_release_is_read_from_the_manifest():
-    release = runpy.run_path(str(ROOT / "docs" / "conf.py"))["release"]
-    assert release == load_json(ROOT / ".claude-plugin" / "plugin.json")["version"]
+    conf = runpy.run_path(str(ROOT / "docs" / "conf.py"))
+    manifest = load_json(ROOT / ".claude-plugin" / "plugin.json")
+    assert conf["project"] == manifest["name"]
+    assert conf["author"] == manifest["author"]["name"]
+    assert conf["release"] == manifest["version"]
 
 
 def test_manifests_declare_no_hooks_or_commands():
@@ -103,16 +106,18 @@ def test_host_discovers_identical_shared_skills(host):
             else ".claude-plugin/marketplace.json"
         )
         marketplace = load_json(ROOT / marketplace_path)
-        assert marketplace["name"] == "paideia"
+        assert marketplace["name"] == "aitextbook"
         (entry,) = marketplace["plugins"]
-        assert entry["name"] == "paideia"
+        assert entry["name"] == "aitextbook"
         if host == "codex":
             assert entry["source"] == {"source": "local", "path": "./"}
             assert entry["policy"] == {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
             assert entry["category"] == "Productivity"
             source = entry["source"]["path"]
         else:
-            assert marketplace["owner"] == {"name": "paideia contributors"}
+            assert marketplace["owner"] == {"name": "aitextbook contributors"}
+            assert isinstance(marketplace["description"], str) and marketplace["description"].strip()
+            assert isinstance(entry["description"], str) and entry["description"].strip()
             source = entry["source"]
         plugin_root = (ROOT / source).resolve()
     assert plugin_root == ROOT
@@ -365,12 +370,12 @@ host = Path(sys.argv[0]).name
 args = sys.argv[1:]
 root = Path(args[2])
 strict = "--strict" in args
-with open(os.environ["PAIDEIA_TEST_LOG"], "a") as log:
+with open(os.environ["AITEXTBOOK_TEST_LOG"], "a") as log:
     homes = {name: os.environ.get(name) for name in (
         "HOME", "CLAUDE_CONFIG_DIR", "CODEX_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME",
         "XDG_STATE_HOME", "XDG_CACHE_HOME")}
     log.write(json.dumps({"host": host, "args": args, "homes": homes}) + "\\n")
-case = os.environ["PAIDEIA_TEST_CASE"]
+case = os.environ["AITEXTBOOK_TEST_CASE"]
 if host == "claude":
     assert args == ["plugin", "validate", str(root), "--strict"]
     assert (root / ".claude-plugin" / "marketplace.json").is_file()
@@ -410,7 +415,7 @@ print(json.dumps({"components": {"skills": count, "hooks": hooks_count}, "findin
 @pytest.fixture
 def native_check(tmp_path):
     # Use a disposable package with the real instruction symlink and script.
-    package = tmp_path / "paideia-test-package"
+    package = tmp_path / "aitextbook-test-package"
     package.mkdir()
     for folder in ("skills", ".agents", ".claude-plugin", ".antigravity-plugin", "scripts"):
         shutil.copytree(ROOT / folder, package / folder)
@@ -434,8 +439,8 @@ def native_check(tmp_path):
             **os.environ,
             "PATH": str(binaries) + os.pathsep + os.environ["PATH"],
             "TMPDIR": str(tmp_path),
-            "PAIDEIA_TEST_LOG": str(log),
-            "PAIDEIA_TEST_CASE": case,
+            "AITEXTBOOK_TEST_LOG": str(log),
+            "AITEXTBOOK_TEST_CASE": case,
         }
         result = subprocess.run(
             [sys.executable, str(package / "scripts" / "check-plugins.py")],
@@ -445,7 +450,7 @@ def native_check(tmp_path):
         # Validation must never rewrite the checkout or leave a temporary payload or home.
         assert (package / "CLAUDE.md").is_symlink()
         assert (package / "CLAUDE.md").read_bytes() == (ROOT / "AGENTS.md").read_bytes()
-        assert not list(tmp_path.glob("paideia-test-package-native-plugin-*"))
+        assert not list(tmp_path.glob("aitextbook-test-package-native-plugin-*"))
         return result, calls
 
     return run

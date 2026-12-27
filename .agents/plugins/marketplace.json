@@ -1,8 +1,8 @@
 {
-  "name": "paideia",
+  "name": "aitextbook",
   "plugins": [
     {
-      "name": "paideia",
+      "name": "aitextbook",
       "source": {
         "source": "local",
         "path": "./"

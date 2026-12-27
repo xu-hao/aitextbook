@@ -1,11 +1,11 @@
-"""Sphinx configuration for the paideia skill plugin."""
+"""Sphinx configuration for the aitextbook skill plugin."""
 
 import json
 from pathlib import Path
 
-project = "paideia"
-author = "paideia contributors"
-copyright = "2026, paideia contributors"
+project = "aitextbook"
+author = "aitextbook contributors"
+copyright = "2026, aitextbook contributors"
 # The plugin version lives only in the manifests; scripts/check-plugins.py fails if they disagree.
 release = json.loads(
     (Path(__file__).resolve().parents[1] / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")

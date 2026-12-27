@@ -7,22 +7,22 @@ install is needed to use the skill.
 
 ```sh
 # Codex
-codex plugin marketplace add xu-hao/paideia
-codex plugin add paideia@paideia
+codex plugin marketplace add xu-hao/aitextbook
+codex plugin add aitextbook@aitextbook
 ```
 
 ```sh
 # Claude Code
-claude plugin marketplace add xu-hao/paideia
-claude plugin install paideia@paideia
+claude plugin marketplace add xu-hao/aitextbook
+claude plugin install aitextbook@aitextbook
 ```
 
 ```sh
 # Antigravity
-agy plugin install https://github.com/xu-hao/paideia
+agy plugin install https://github.com/xu-hao/aitextbook
 ```
 
-For a source checkout, replace `xu-hao/paideia` with the checkout path in marketplace
+For a source checkout, replace `xu-hao/aitextbook` with the checkout path in marketplace
 registration; Antigravity accepts that directory directly. Reopen the agent if the skill
 is not visible.
 
@@ -34,13 +34,14 @@ Ask for ordinary work, such as "Explain how the retry scheduler picks its delay"
 | Host | Command |
 | --- | --- |
 | Codex | `$technical-reports` |
-| Claude Code | `/paideia:technical-reports` |
+| Claude Code | `/aitextbook:technical-reports` |
 | Antigravity | `/technical-reports` |
 
 ## Add the standing rule
 
 Installing makes the skill available. The standing rule, shipped as the plugin's
-`AGENTS.snippet.md`, asks the agent to use it:
+`AGENTS.snippet.md`, instructs the agent to help humans understand what the AI is building
+by writing educational technical reports with it:
 
 ```{literalinclude} ../AGENTS.snippet.md
 :language: text
@@ -56,24 +57,24 @@ configuration, `${XDG_CONFIG_HOME:-~/.config}/gardenia/config.toml`:
 
 ```toml
 [[plugins]]
-name = "paideia"
-source = "git@github.com:xu-hao/paideia.git"
+name = "aitextbook"
+source = "git@github.com:xu-hao/aitextbook.git"
 clients = ["codex", "claude", "agy"]
 ```
 
 Run `gardenia host setup` to install the registered plugin, because `repo init` reads the
-rule from the installed copy. Then add `paideia` to the `tools` list in the repository's
+rule from the installed copy. Then add `aitextbook` to the `tools` list in the repository's
 `gardenia.toml`, keeping the names already there, and run `gardenia repo init`:
 
 ```toml
-tools = ["agrein", "agroute", "agcoord", "paideia"]
+tools = ["agrein", "agroute", "agcoord", "aitextbook"]
 ```
 
 ### Every repository on a host
 
 The rule does not depend on anything in a particular repository, so it can also live in
 your user-level instructions. If your `gardenia` version supports host-scoped snippets,
-enable them for `paideia` there. Otherwise, paste the rule into the host's user-level
+enable them for `aitextbook` there. Otherwise, paste the rule into the host's user-level
 instruction file yourself. Use one of the two places, per repository or per host, so the
 rule is not loaded twice.
 
@@ -86,9 +87,9 @@ agy plugin list
 ```
 
 ```sh
-codex plugin remove paideia@paideia
-claude plugin uninstall paideia@paideia
-agy plugin uninstall paideia
+codex plugin remove aitextbook@aitextbook
+claude plugin uninstall aitextbook@aitextbook
+agy plugin uninstall aitextbook
 ```
 
 Clients own updates and caches. Remove the standing rule where you added it.
